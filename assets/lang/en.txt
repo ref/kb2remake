@@ -1,0 +1,894 @@
+# All texts of the game in English.
+#
+# [section], then key = text. A line that starts with | goes on with the text
+# above on a new line, one that starts with + on the same line: the window breaks
+# long lines itself. {name} is a place the game fills in. {n:move|moves} is the
+# form of a word for the number n: for one, for many.
+# Keys and places must be the same in every language. After a change just start
+# the game again.
+
+[language]
+english = English
+russian = Russian
+
+[common]
+gold = Gold: ${gold}
+yes = yes
+no = no
+answer_yes = Yes
+answer_no = No
+unknown = unknown
+no_money = You do not have enough gold for this.
+too_many_kinds = You cannot take one more kind of warriors.
+no_contract = You have not signed a contract.
+no_magic = Your magic power is zero.
+will_you_fight = Will you fight?
+name_and_count = {name}: {count}
+name_and_price = {name}: ${price}
+castle_title = The castle of {name}
+place = {name}, {island}
+place_with_point = {name}, {island}, X {x}, Y {y}
+
+[islands]
+1 = Ravnolesye
+2 = Zabolotia
+3 = Taigania
+4 = Alpia
+5 = Sakharia
+
+[levels]
+1 = Training 1
+2 = Training 2
+3 = Training 3
+4 = The Game
+
+[rulers]
+1 = Tsar Guidon
+2 = the Black Vodyanoy
+3 = Prince Berkut
+4 = the Snow Leopard
+5 = the Serpent Effin
+
+[creatures]
+1 = Peasants
+2 = Leshies
+3 = Natives
+4 = Skeletons
+5 = Boars
+6 = Elves
+7 = Warriors
+8 = Zombies
+9 = Gorillas
+10 = Dwarves
+11 = Druids
+12 = Lions
+13 = Ghosts
+14 = Cannibals
+15 = Trolls
+16 = Serpents
+17 = Elephants
+18 = Vampires
+19 = Giants
+20 = Knights
+21 = Centaurs
+22 = Dinosaurs
+23 = Demons
+24 = Dragons
+25 = Cyclopes
+26 = Murlants 1
+27 = Murlants 2
+28 = Murlants 3
+29 = Murlants 4
+30 = Murlants 5
+
+[worker_kinds]
+1 = Carpenters
+2 = Woodcutters
+3 = Stonecutters
+4 = Diggers
+
+[castles]
+1 = Accra
+2 = Ammin
+3 = Bamako
+4 = Bissau
+5 = Glasgow
+6 = Greenwich
+7 = Dover
+8 = Kazbek
+9 = Canberra
+10 = If
+11 = Harafat
+12 = Conakry
+13 = La Paz
+14 = Marshel
+15 = Mont Blanc
+16 = N'Djamena
+17 = Rabat
+18 = Rangoon
+19 = Sucre
+20 = Trieste
+21 = Khartoum
+22 = Riyadh
+23 = Toledo
+24 = Tenegar
+25 = Sphinx
+26 = Portalis
+27 = Lorshe
+28 = Yasser
+
+[towns]
+1 = Uryuisk
+2 = Bormashov
+3 = Lysevsk
+4 = Guryev
+5 = Gnilovka
+6 = Yelovoye
+7 = Zhlobsk
+8 = Zigzyugsk
+9 = Ivanovka
+10 = Korobov
+11 = Levada
+12 = Moskalev
+13 = Uzhalovsk
+14 = Osnova
+15 = Pikhatki
+16 = Rogan
+17 = Salatov
+18 = Tyurinka
+19 = Okrainka
+20 = Sokhaty
+21 = Kharkov
+22 = Sentr
+23 = Bavaria
+24 = Shishkino
+25 = Shchuchye
+26 = Ennsk
+27 = Yuzhny
+28 = Yantarny
+
+[scrolls]
+1 = Time stop
+2 = Attention!
+3 = Castle passage
+4 = Town passage
+5 = Summon army
+6 = Quasi authority
+7 = Gift of magic
+8 = Teleport
+9 = Multiply
+10 = Ball lightning
+11 = Frost
+12 = Club
+13 = Resurrection
+14 = Infection
+
+[spell_colors]
+1 = red
+2 = orange
+3 = yellow
+4 = green
+5 = light blue
+6 = blue
+7 = violet
+8 = white
+
+[spell_effects]
+1 = Gives bodies to the new troops
+2 = Gives the number of steps
+3 = Gives the total attack
+4 = Gives the total defense
+5 = Gives the number of retaliations
+6 = Gives the ability to fly
+7 = Gives the ability to shoot
+8 = Summons the Spirit of the RITUAL STONE
+
+[goods]
+1 = Fruit
+2 = Sweets
+3 = Wine
+4 = Velvet
+5 = Jewelry
+6 = Weapons
+7 = Pearls
+
+[qualities]
+1 = Warriors
+2 = Movement
+3 = Retaliations
+4 = Attack
+5 = Defense
+6 = Flies?
+7 = Shots
+
+[army]
+title = Army
+none = You have no army!
+no_such = But there are no such troops..?
+line_full = There is no free place in the battle line.
+reserve_full = There is no free place in the reserve.
+line = Battle line
+reserve = Reserve
+empty = {side}: nobody
+help = Enter: to the reserve or to the battle line   D: dismiss   Esc: leave
+count = Count
+attack = Attack
+defense = Defense
+state = State
+waiting = There is no free place. If you leave now, these warriors will leave you.
+waits = There is no free place. When you leave, these warriors go back to the battle line.
+weeks_left = weeks left to live: {weeks}
+rebels = out of control
+obeys = under control
+few = a few
+some = some
+many = many
+horde = a horde
+legion = an army
+dismiss = Dismiss warriors
+sure = These warriors will leave for good. Dismiss them?
+nobody = There is nobody to dismiss.
+
+[week]
+title = The past week
+gold = Gold in all
+left = {name} went out of control and left you.
+rise = {name} are on the rise
+stars = The stars are in a favorable position for these warriors.
++ All their dwellings are overcrowded.
+workers = The town of {name} is full of workers.
+
+[dwelling]
+stock = In stock: {stock}    Price: ${price}
+movement = Movement: {n}
+defense = Defense: {n}
+attack = Attack: {n}
+flies = Flies: {answer}
+limit = You can hire: {n}
+
+[town]
+title = The town of {name}
+engine_owned = You own a siege engine.
+contract = Sign a contract
+give_up_ship = Give up the ship
+buy_ship = Buy a ship (${price})
+ask_castle = Ask about the castle
+scroll = {name} (${price})
+engine = Buy a siege engine (${price})
+workers = Workers
+goods = Goods
+something = Something else...
+no_contracts = There are no contracts!
+sign = Do you agree to sign the contract?
+signed = The contract is signed.
+no_troops = There are no troops.
+scrolls_full = You cannot take any more scrolls.
+scrolls_left = You can take {n} more {n:scroll|scrolls}.
+hire_title = Workers
+column_workers = Workers
+column_price = Price
+column_stock = In stock
+column_owned = You have
+everybody = All workers at once
+relic_title = A ritual object
+relic = You have found one of the ritual objects.
+
+[market]
+buying = Buying goods
+selling = Selling goods
+goods = Goods
+in_stock = In stock
+owned = You have
+buy_price = Buy
+sell_price = Sell
+to_selling = Sell instead
+to_buying = Buy instead
+buy = Buy {goods}
+sell = Sell {goods}
+price = Price: ${price}. Gold: ${gold}
+how_many = How many?
+
+[mage]
+title = The Black Mage
+magic = The Black Mage has lessened your magic power.
+continent = The Black Mage has carried you to another continent.
+place = The Black Mage has carried you to another place.
+workers = The Black Mage has taken your workers.
+gold = The Black Mage has taken your gold.
+leadership = The Black Mage has lessened your leadership.
+ship = The Black Mage has sunk your ship.
+map = The Black Mage has taken the map of the land.
+memory = The Black Mage has made you forget everything.
+time = The Black Mage has shortened the time given to you.
+scrolls = The Black Mage has taken your scrolls.
+army = The Black Mage has taken your army.
+
+[command]
+spells = Ritual spells
+spell = {color}: {effect}
+no_tornado = You have no tornado.
+contract = Contract
+take_castle = You must take the castle of {name}.
+contract_value = The contract values it at ${price}.
+nothing_found = Nothing found. Maybe somewhere else?
+cargo = Cargo
+goods = {count}   best ${price}
+voyage = A sea voyage
+malgrimia = Malgrimia
+
+[wizard]
+title = The Wizard
+more_workers = Get more workers
+more_magic = Increase magic power ($5000)
+travel = Move to another continent ($5000)
+castle = Where is the contract castle? ($1000)
+spells = Ask about spells
+tornado = Give a TORNADO ($10000)
+offer = {name} (${price})
+workers_title = The Wizard: more workers
+castle_title = The contract castle
+continent = Continent: {name}
+x = X coordinate: {n}
+y = Y coordinate: {n}
+hardest_only = Spells can be learned about on the hardest level.
+no_contract = Knight, you have not signed a contract! Keep your gold.
+no_spell = You do not know a single spell.
+speaks = The Wizard speaks
+spell_title = The {color} spell
+power_needed = Magic power needed: {n}
+ritual = To cast the spell you must find the RITUAL STONE and enter it
++ strictly from the south. It is good to have a chalice, a wand,
++ a dagger and a pentacle with you. They can be found in the towns
++ which the TALKING STONES speak of.
+spirit = Every week the Spirit of the RITUAL STONE moves into a new
++ TALKING STONE. With this spell you can call the Spirit into the
++ northernmost TALKING STONE of Sakharia until the end of the week,
++ if you have 100 pearls with you.
+greeting = Knight, your magic power has grown, and now I may call you a Mage.
++ You are looking for the way to a distant land called Malgrimia.
++ It is not easy, and it will be even harder to find the Dark castle
++ there and to fight the evil Undin, the lord of Malgrimia. Undin has
++ surrounded himself with a triple guard, set traps and mazes, and no
++ daredevil has ever returned from there.
+|
+| But I will help you. Your magic power is enough to start creating
++ new warriors, whom you can give the best qualities of your fighters
++ with the help of spells.
++ The TALKING STONES will tell you where to look for the spells.
++ And I will teach you to use them.
+creation = With spells you can "construct" up to 5 kinds of new warriors by
++ joining different qualities of your fighters in them: the force of a
++ blow, the ability to fly and so on. For example, you can give 10
++ bodies of peasants the attack of 100 serpents and the defense of
++ 100 knights. The creation of warriors must always start with the
++ choice of their bodies, and only then can you give these bodies
++ different qualities, each of which takes some magic power.
+|
+| The magic power left after new warriors are created
++ is equal to the number of weeks
++ during which these warriors stay alive.
+
+[wizard_offers]
+1 = Exchange scrolls
+2 = A part of the ancient map
+3 = Renew the workers
+4 = Populate the dwellings
+5 = Change the dwellings
+6 = Strengthen the warriors
+
+[treasure]
+title = A chest of gold
+capacity = You can now carry one more scroll.
+scroll = A scroll: {name}.
+diamonds = You have found diamonds, and the generous King
++ raises your weekly income by ${gold}.
+keep = Keep the gold
+share = Give it to the warriors: leadership +{n}
+
+[meeting]
+offer = Reinforcements
+want_to_join = {name} want to join your army.
+| Do you agree?
+army = Enemy army
+army_unknown = The army is unknown!
+no_army = Fight without an army? You made me laugh... Well done.
+victory = Victory!
+earned = You have earned ${gold} in this battle.
+| Your leadership has grown by {n}.
+defeat = Defeat!
+driven = You have lost this battle,
++ and the enemy has driven you nobody knows where.
+| Your leadership has fallen by {n}.
+guardian = The guardian of a spell
+spell_title = A ritual spell
+spell_found = You have found the {color} spell.
+
+[stone]
+title = A talking stone
+summoned = The Spirit of the RITUAL STONE has been summoned.
+find_town = You need to find the town of {name}.
+empty = The towns here are empty.
+garden = There will be a garden city here!
+rest = Sit down, Knight, have a rest.
+illegible = The writing is illegible.
+animals = Release the animals from your army.
+deadly = This is a deadly place.
+predecessor = Here rests your predecessor.
+interest = You can live on the interest: ALLEGRO is faster than inflation.
+ritual = Find the ritual stone.
+statue = I am a fine statue!
+tomorrow = Come back tomorrow.
+cuckoo = Cuckoo.
+too_early = You cannot command spells yet.
+spell_hidden = The spell is hidden:
+| {island}, X {x}, Y {y}
+
+[scroll]
+title = A paper scroll
+map = You have found a map which can take you to
++ {name}.
+contracts = The contract castles of this land are:
+wizard = You have found a spell that calls the Wizard.
+smaller_army = A BLACK SPELL! Your army has grown smaller.
+skill = Your warriors are becoming more skillful.
+ship = A BLACK SPELL! Your ship has sunk.
+erased = Time has erased the signs of the spell on this paper.
+memory = A BLACK SPELL! Your memory has begun to fail you.
+gold_lost = A BLACK SPELL! Your gold is no longer with you.
+gold_doubled = Your gold doubles.
+another_place = The spell takes you to another place.
+town_workers = The towns are filling with workers.
+workers_lost = A BLACK SPELL! You lose all your workers.
+leadership = Your leadership among the troops grows.
+big_ears = A BLACK SPELL! The Master of the land has grown BIG EARS.
+lords_paper = The paper you have found is badly needed by one of the Masters of the lands.
+
+[magic]
+title = Magic
+scrolls = Scrolls in all: {held} of {capacity}
+for_battle = For battle: {list}
+in_list = {name} {count}
+no_scroll = You do not have this scroll now.
+no_magic_now = You do not have this scroll now.
+already_cast = You have already cast a spell this turn.
+time_limit = You cannot stop time any longer this week.
+no_castles = You have not been to any castle yet.
+choose_castle = Choose a castle
+no_towns = You have not been to any town yet.
+choose_town = Choose a town
+summon = Summon troops
+choose_scroll = Choose a scroll
+in_vain = The scroll would do nothing here. You keep it.
+
+[workers]
+title = Workers
+none = You have no such workers.
+where = {name}: where shall they work?
+where_help = {question}   Arrow or click, Esc: leave
+
+[castle]
+map_bought = The map of this land is bought
+buy_map = Buy a map of this land (${price})
+home = This castle is the home of {ruler}, Master of the land.
+your_gold = Your gold: ${gold}
+visit = Visit the Master of the land
+war = Declare war on the Master of the land
+audience = A visit to the Master of the land
+quest = The Master of the land, {ruler}, says that
++ you must take {n} {n:castle|castles} of those offered
++ by contract in the towns of this Land.
+offended = The Master of the land, {ruler}, says that
++ Their Majesty is very offended and wishes to see you no more!
+welcome = The Master of the land, {ruler}, says that
++ he is glad to welcome you to his Land and hopes that
++ this acquaintance will be fruitful for both sides.
+|
+| Some lords of castles nurse insidious plans to seize his Land.
++ If that happens, chaos and darkness will reign for long.
++ The Master of the land counts on your help.
+reward = The Master of the land, {ruler}, says that
++ he is grateful for your help to his lands and offers:
+reward_gold = Gold: $500000
+reward_troops = Troops
+reward_map = A part of the ancient map
+reward_rank = The rank of Chief Commander of his lands
+reward_income = With any of them your weekly income grows by ${n}.
+gain_troops = {name}: now {now}, then {then}
+gain_map = +5 magic power, +10 places for scrolls
+gain_no_map = You already have this part.
+| +5 magic power, +10 places for scrolls
+gain_rank = +8 magic power, +1000 leadership, +15 places for scrolls
+offence = Will you take offense?
+reported = A town has told you about the army of this castle:
+no_engine = You must buy a siege engine.
+guard = Castle guard
+guard_help = Enter: to the guard or back   Esc: leave
+mutants = Murlants will not guard a castle. If you leave, they are lost.
+guard_full = There is no free place in the guard.
+no_mutants = Murlants do not guard castles.
+early = You have not visited the Master of this land yet. If you take the castle now, the Master will ask
++ you for one castle more later.
+early_offence = You have not visited the Master of this land yet. If you take the castle now, Their Majesty will be
++ very offended and will never wish to see you again!
+
+[taunts]
+1 = Keep away from this castle or you are a dead man!
+2 = Go and dig yourself a grave, and then come.
+3 = I am a master of black magic, and you are a mere mortal.
+4 = Move along, do not linger. Nobody needs you here.
+5 = Come in, knight, I happen to need slaves.
+6 = Stranger, what have you lost in my castle?
+
+[ritual]
+title = The ritual stone
+not_yet = When you become a more skilled Mage, you will gain a new ability.
+no_spells = You do not have any spells.
+no_more = You cannot create any more warriors.
+no_warriors = You have no warriors.
+no_fit_spells = You do not have any spells for this.
+no_power = You have no magic power left for the ritual this week.
+failed = Nothing came of it. And the warriors are gone.
+bodies_first = Nothing to give it to! First you must choose the bodies.
+new = You have created new warriors: {name}
+power = Magic power for the ritual: {n}
+discount = The ritual objects help: every quality takes {n} less magic power.
+bodies = Bodies: {count} of {name}
+no_bodies = You have not chosen the bodies yet.
+spell = {color} ({cost}): {effect}
+donors = Choose the warriors
+donor = {name} {count}: {traits}
+traits = movement {movement}, retaliations {retaliations}, attack {attack}, defense {defense}, flies {flies}, shots {shots}
+donor_name = Whose qualities
+help_spell = Choose a spell and press Enter   Esc: finish
+help_donor = Choose whose qualities to pass on (these warriors are lost)   Enter: cast   Esc: back
+
+[battle]
+bring = Bring the reserve into battle
+send = Send warriors to the reserve
+fighting = In the battle line:
+waiting = In the reserve:
+show_fighting = Show the battle line
+show_waiting = Show the reserve
+flee = Flee from the battle?
+flee_loss = You will lose the whole army.
+killed = {n} killed
+own_losses = Your losses
+no_losses = All warriors are alive
+left = Went out of control and left
+halved = Halved!
+frozen = Frozen!
+poisoned = Poisoned!
+start = To battle!
+enemy_turn = The enemy's turn
+your_turn = Your turn
+strength = Health: {health} of {full} ({one} each)  /  Attack: {damage}
+choose_own = Choose warriors of your army and press Enter.
+choose_enemy = Choose warriors of the enemy army and press Enter.
+choose_place = Choose a new place and press Enter.
+choose_order = Choose your warriors and give them an order.
+uncontrolled = The warriors are out of control.
+moved = These warriors have already moved.
+movement = Movement (M): {n}
+shots = Shots (S): {n}
+flight = Flight (F)
+old_movement = Movement(M):{n}
+old_shots = Shots(S):{n}
+old_flight = Can fly(F)
+old_keys = O-list of active keys    F10-flee from the battle
+days = Days: {n}
+weeks = Weeks: {n}
+help_command = O: list of keys   P: settings   F10: flee from the battle
+help_step = Arrow or click a neighbor cell: step or strike    S: shoot    Space or Esc: stop
+help_shot = Choose warriors of the enemy    Enter or click: shoot
+help_target = Choose a place    Enter or click: confirm    Esc: cancel
+
+[battle_keys]
+title = List of keys in battle
+keys = M  move                       A  reserve
+| S  shoot                      N  next warriors
+| F  fly                        B  show your warriors
+| U  magic                      E  end the turn
+| P  settings                   F10  flee from the battle
+|
+| Arrows move the cursor. Hold B to see your warriors. Fleeing loses the whole army.
+|
+mouse = With the mouse: click your warriors, then a free cell
++ to walk there or an enemy to strike or shoot.
+|
+dots = Dots: these warriors can walk there. Wings: they can fly anywhere.
+glow = Glowing: an enemy who can be reached right now.
+shield = A shield: these warriors take one more blow without losses.
+
+[keys]
+title = List of keys
+keys = A  look over the army            N  another continent
+| B  look at the cargo             S  save the game
+| C  search for a spell            T  call a tornado
+| D  dismiss warriors              U  magic
+| E  end the week                  V  the hero and the wealth
+| F  sound on and off              W  call workers
+| G  who made the game             P  settings
+| I  recall the contract           F11  full screen
+| M  map of the island
+spells = R  look at the ritual spells
+walking = One press of an arrow is one step, a held arrow walks on, two arrows together go aslant, Space waits.
+| The wheel changes the size, L the graphics.
+mouse = A click shows the route, a second click on the same place: off you go!
+bumps_free = Bumping into an obstacle takes no days.
+bumps_cost = Bumping into an obstacle takes a day, 30 on sand.
+looks_free = Looking is free. C, D, N, T, U and W take a day.
+looks_cost = Every action takes a day, even looking at the army.
+
+[about]
+title = About the game
+text = KB2 Remake, version {version}.
+| The original: King's Bounty 2, version 1.00, 1993.
+| After King's Bounty by New World Computing, Inc.
+| Made by Sergey Prokofiev, debugged by Andrey Salo.
+| This remake keeps the rules and redraws the world.
+credits = The idea, i.e. designed by: Jon Van Caneghem   Everything else: Sergey Prokofiev   Kharkov 1992-1993
+
+[menu]
+title = King's Bounty 2
+continue = Continue
+new_modern = New: modern
+new_original = New: as in 1993
+new_own = New: my own rules
+game = {island}, week {n}. {version}
+is_modern = Modern version
+is_original = As in 1993
+is_own = My own rules
+load = Load a saved game
+settings = Settings
+quit = Quit
+level = Choose the level
+saved = Choose a saved game
+replace = Your current game will be lost
+replace_text = It is not saved under a name, so you cannot return to it. Play another game anyway?
+cannot_open = The game cannot be opened: {error}
+loading = Please wait...
+
+[own_rules]
+title = My own rules
+note = Tick: repaired. Empty: as in 1993.
+all = All
+nothing = None
+art = Graphics
+art_new = New
+art_original = 1993
+hints = Hints
+mouse = Mouse
+map = Map and days
+towns = Towns and castles
+world = World
+battle = Battle and magic
+in_1993 = In 1993:
+ticked = Ticked:
+chosen = Choose:
+about_art = New: redrawn pictures and letters. 1993: the whole screen as it was then.
+| The key L changes it during the game.
+about_hints = Yes: health, damage and shields in battle, where a troop can go, the small map.
+| No: the screen shows only what it did in 1993. P changes it during the game.
+about_mouse = Yes: clicks lead the knight and the troops, the map shows the route.
+| No: only keys, as in 1993. Windows still take clicks. P changes it during the game.
+kept = Your choice is kept for the next games.
+go = Next: the level
+help = Arrows: choose   Space or a click: change   Enter: next   Esc: leave
+
+[rules]
+sight = How many cells around the knight sees
+| 2 cells.
+| 2 to 6 cells, 4 in the modern version. Princes still notice you at 2.
+free_bumps = Bumping into an obstacle is free
+| a bump took a day, 30 on sand, and the Princes moved.
+| it takes no days, and the Princes wait.
+free_looks = Looking at the army, map and cargo is free
+| every look took a day, even at your own army.
+| look and save as often as you like, no days pass.
+free_stray_keys = A stray key takes no day
+| a key without a meaning took a day, 30 on sand, and the Princes came closer.
+| it does nothing. Enter without a number hires nobody either.
+safe_landing = After a defeat you land in a safe place
+| you landed anywhere, sometimes right beside enemies.
+| no enemy is near, and there is a way to a town or a dwelling.
+kept_treasures = Enemies do not destroy chests and scrolls
+| Princes and the Black Mage destroyed what they walked over.
+| a chest or a scroll shows up again when the enemy goes.
+honest_prices = Nobody takes gold for nothing
+| you paid even for what you already had or what gave you nothing.
+| such things are not sold, and the gold stays yours.
+hire_all = All workers can be hired at once
+| every kind of workers was hired apart.
+| a town has a line that hires all of them.
+safe_exchange = No troops are lost in guard and reserve
+| murlants and a sixth troop vanished in the guard of a castle.
+| the guard does not take them, and a sixth troop goes back to the line.
+full_leadership = High leadership never cuts your army
+| with very high leadership the limit of troops suddenly became low.
+| more leadership never means fewer troops.
+sixth_taunt = Princes know their sixth taunt
+| only five of the six taunts were ever heard.
+| you hear all six that the author wrote.
+town_in_reach = A new game begins with a way to a town
+| the game could begin where no town can be reached.
+| there is a way. A safe landing after a defeat looks for one too.
+clear_places = Castles cover no dwellings and passages
+| what lay under a castle, a town or a stone was lost for the whole game.
+| it gets another place on the grass.
+no_weaker_dwellings = No weaker creatures move into dwellings
+| when the dwellings changed, weak creatures could replace strong ones.
+| the new creatures are no weaker than the old ones.
+one_act_a_round = The reserve gives no second turn
+| a troop acted again after the reserve, another could lose its turn.
+| every troop acts once, and nobody loses a turn.
+own_weapons = Your weapons do not strengthen the enemies
+| the bonus of a scroll or of the Wizard made both sides hit harder.
+| only your own troops get it.
+own_shields = Every troop has shields of its own
+| all dragons of a battle, yours and theirs, used up one stock of shields.
+| every troop has its own. The same for cyclopes and murlants.
+full_strength = The strength of huge troops is not cut
+| a very large troop could hit as weakly as a small one.
+| its strength counts in full, and the enemy knows it too.
+plain_flight = A flight gives no second scroll
+| after a flight another troop was chosen, and you could read one more scroll.
+| the flyer goes on, and there is no second scroll.
+any_troops_fight = Troops from a scroll or a guard may fight
+| without other troops an attack ended the game at once.
+| they count as an army and take the battle.
+careful_magic = A wrong cell wastes no scroll
+| a wrong cell lost the scroll. Ritual power equal to the price was too little.
+| the cell is asked for again. Power equal to the price is enough.
+true_growth = Multiply and Resurrection count honestly
+| the living counted twice, a large troop could shrink, the scroll was always lost.
+| a troop gets what the scroll gives, and a useless scroll is kept.
+
+[changed_rules]
+title = The rules have changed
+text = While you were away, the rules of the modern version have changed:
+rule = {name}. Before: {old}. Now: {new}.
+take = Accept the new rules
+keep = Keep the old rules in this game
+
+[arena]
+title = Test battle
+note = Your saved games stay as they were.
+won = You have won.
+lost = You have lost.
+
+[arena_battles]
+1 = Shooters and flyers
+2 = Dragons and cyclopes
+3 = Hand to hand
+4 = Magic
+5 = Random armies
+
+[demo]
+new = New
+original = Original of 1993
+help = 1, 2 or Tab: look   Space: ride by itself   Arrows or a click: ride   P next place   N next island   Wheel: size   F fog   H hide this   Esc leave
+
+[chart]
+own_castle = Your castle
+rulers_castle = The Master's castle
+not_earned = The Master's quest is not done
+waiting = The Master has a reward for you
+rewarded = Reward received
+at_war = The Master is at war with you
+castle = Castle
+town = Town
+dwelling = Dwelling of warriors
+army = Prince
+ship = Ship
+treasure = Chest of gold
+scroll = Paper scroll
+underground = Underground passage
+stone = Talking stone
+wizard = Wizard
+mage = Black Mage
+guardian = Guardian of a spell
+hired = The dwellings you have been to show who lives there.
+
+[map]
+help = O: list of keys   P: settings   F10: leave
+all_keys = O: all keys
+plan = Click to see the route, click again to set off.
+no_way = You do not know the way there.
+water = There is water here. You need a ship.
+forest = The forest is too thick here. You need woodcutters.
+mountain = There are rocks here. You need stonecutters.
+wall = This is a wall. The gate of the castle is in the middle.
+sound_on = Sound on
+sound_off = Sound off
+need_ship = You have to board a ship first.
+no_scrolls_at_sea = Scrolls do not work at sea. Go ashore.
+art_original = Graphics of 1993
+art_new = New graphics
+week_ends = Week {n} has ended
+cost = {n} {n:day|days}
+time_stands = Time stands still, days: {n}
+moves = Days: {n} of {most}
+calm = Princes leave you alone: {n}
+week = Weeks: {n} of {most}
+point = X {x}  Y {y}
+close_map = Space: open or close the bought map   Any other key: leave
+
+[saving]
+not_at_sea = You cannot save the game at sea. Go ashore.
+done = The game is saved.
+failed = The game is not saved: {error}
+leave = Do you want to leave the game?
+leave_at_sea = You cannot save the game at sea. Better go ashore first.
+own_name = Save the game under its own name?
+name = Enter the name of the game
+
+[ending]
+malgrimia = The end of part one
+malgrimia_text = The ancient map is complete, and the ship takes you to distant Malgrimia.
+| The end of part one. You have won!
+time = The time given by the King is over.
+no_army = A battle without an army is as good as being taken into slavery.
+sorry = Sorry, friend, but you have lost.
+
+[hero]
+title = The hero
+leadership = Leadership
+gold = Gold
+income = Weekly income
+wages = Weekly wages of the army
+magic = Magic power
+scrolls = Scrolls at most
+tornadoes = Tornadoes
+map_parts = Parts of the ancient map
+skill = Skill of the warriors
+
+[hiring]
+column = Hire
+help = Up, Down: whom   Left, Right: how many   Enter: hire   Esc: leave
+nobody = There is nobody to hire.
+how_many = Choose how many
+buy = Hire {n} for ${price}
+buy_up_to = Hire {n} for ${price} at most
+buy_all = Hire everybody for ${price}
+buy_all_up_to = Hire everybody for ${price} at most
+total = In all: ${price}
+total_up_to = In all: ${price} at most
+total_missing = In all: ${price}, you lack ${gold}
+
+[window]
+help_input = Enter: accept   Esc: leave
+any_key = Press any key
+choose_one = You have to choose something
+leave = Esc: leave
+
+[panel]
+contract = Contract
+no_contract = none
+engine = Siege engine
+magic = Magic
+scrolls = Scrolls {held}/{capacity}
+gold = Gold
+income = +{gold} a week
+map = Map parts
+map_parts = {n} of 5
+
+[settings]
+title = Settings
+this_game = This game
+all_games = For all games
+help = Up, Down: what   Left, Right or a click: change   Esc: leave
+language = Language
+art = Graphics
+mouse = Control by mouse
+hints = Hints on the screen
+fullscreen = Full screen
+sound = Sound
+volume = Volume
+pace = Speed of movement and of battles
+
+[values]
+original = old
+new = new
+normal = normal
+fast = fast
+instant = instant

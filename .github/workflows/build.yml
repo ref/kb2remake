@@ -1,0 +1,117 @@
+# Builds the game for every system and tries it there. Started by hand on the page
+# "Actions", or by a tag such as v1.0. The results lie at the end of the run's page.
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: mac, os: macos-latest }
+          - { name: windows, os: windows-latest }
+          # An older system: what is built here also runs on newer ones.
+          - { name: linux, os: ubuntu-22.04 }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rust and libraries
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          if [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get update
+            sudo apt-get install -y libasound2-dev xvfb libgl1-mesa-dri libgl1 libx11-6 libxi6 libxkbcommon0
+          fi
+
+      - name: Build
+        run: |
+          mkdir out
+          case "$RUNNER_OS" in
+            macOS)
+              export MACOSX_DEPLOYMENT_TARGET=11.0
+              for chip in aarch64 x86_64; do
+                rustup target add $chip-apple-darwin
+                cargo build --release --locked --target $chip-apple-darwin
+              done
+              app="out/KB2 Remake.app/Contents"
+              mkdir -p "$app/MacOS"
+              cp tools/Info.plist "$app/Info.plist"
+              lipo -create -output "$app/MacOS/kb2remake" target/*-apple-darwin/release/kb2remake
+              # Without a paid certificate: a Mac still warns at the first start.
+              codesign --force --sign - "out/KB2 Remake.app"
+              ditto -c -k --keepParent "out/KB2 Remake.app" kb2remake-mac.zip
+              echo "GAME=$app/MacOS/kb2remake" >> "$GITHUB_ENV"
+              ;;
+            Windows)
+              # Needs no library of Visual C++ on the player's computer.
+              export RUSTFLAGS="-C target-feature=+crt-static"
+              cargo build --release --locked
+              cp target/release/kb2remake.exe out/
+              echo "GAME=out/kb2remake.exe" >> "$GITHUB_ENV"
+              ;;
+            Linux)
+              cargo build --release --locked
+              cp target/release/kb2remake out/
+              tar -czf kb2remake-linux.tar.gz -C out kb2remake
+              echo "GAME=out/kb2remake" >> "$GITHUB_ENV"
+              ;;
+          esac
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kb2remake-${{ matrix.name }}
+          path: |
+            kb2remake-mac.zip
+            out/kb2remake.exe
+            kb2remake-linux.tar.gz
+          if-no-files-found: error
+
+      # These computers have no speakers: the test of the sound device counts here.
+      - name: Test
+        run: |
+          cargo test --release --locked
+          cargo test --release --locked -- --ignored --nocapture the_real_device
+
+      # The Mac here has no graphics card and cannot open the window at all. On
+      # Windows a failure may have the same reason.
+      - name: Start the game and take a picture
+        if: matrix.name != 'mac'
+        continue-on-error: ${{ matrix.name == 'windows' }}
+        timeout-minutes: 3
+        run: |
+          start=""
+          if [ "$RUNNER_OS" = Linux ]; then start="xvfb-run -a -s '-screen 0 1280x800x24'"; fi
+          mkdir pictures
+          # Away from the project: the game must need no files beside it.
+          game="$PWD/$GAME" pictures="$PWD/pictures"
+          cd "$RUNNER_TEMP"
+          eval "$start" '"$game"' --lang ru --screenshot '"$pictures/map.png"' --seed 5 --rich --near 7
+          eval "$start" '"$game"' --lang ru --battle-test '"$pictures/battle.png"'
+          # The first start on a Russian system; only Linux takes it from the variable.
+          export KB2REMAKE_SAVES="$RUNNER_TEMP/first-start"
+          LC_ALL=ru_RU.UTF-8 eval "$start" '"$game"' --prefs --menu --screenshot '"$pictures/first-start.png"'
+          test -s "$pictures/first-start.png"
+          test -s "$pictures/map.png"
+          test -s "$pictures/battle.png"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: pictures-${{ matrix.name }}
+          path: pictures
+          if-no-files-found: ignore
