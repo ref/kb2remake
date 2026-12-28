@@ -465,6 +465,11 @@ and why.
     look like a date of expiry. The first release is 1.0.0. The window "About the game"
     tells the version, taken from `Cargo.toml`; `tools/Info.plist` has it a second time.
 
+87. **The icon is the rider of the title picture.** Up to 32 pixels it is only his head in
+    the helmet, because the rider with his horse is a blot there. Windows and Linux show it
+    at the window, Windows also at the file, a Mac at the application. A single program
+    file on Linux cannot have an icon.
+
 ## Open questions
 
 - A mutant gets the attack and defense of one donor creature, while the panel

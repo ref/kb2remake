@@ -49,8 +49,9 @@ jobs:
                 cargo build --release --locked --target $chip-apple-darwin
               done
               app="out/KB2 Remake.app/Contents"
-              mkdir -p "$app/MacOS"
+              mkdir -p "$app/MacOS" "$app/Resources"
               cp tools/Info.plist "$app/Info.plist"
+              cp assets/icon/kb2remake.icns "$app/Resources/"
               lipo -create -output "$app/MacOS/kb2remake" target/*-apple-darwin/release/kb2remake
               # Without a paid certificate: a Mac still warns at the first start.
               codesign --force --sign - "out/KB2 Remake.app"

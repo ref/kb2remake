@@ -24,6 +24,8 @@
 - `assets/ready/`: the new pictures, built into the game. `src/bake.rs` makes them
   from the large ones of `assets/hd/`. Those take 88 MB, the game itself does not need
   them, and they are not in the public repository.
+- `assets/icon/`: the icon of the program, made by `tools/make_icon.swift` from the large
+  title picture. `build.rs` puts it into the program for Windows.
 
 The decisions and their reasons are in `decisions.md`, every difference from the
 original in `changes-from-1993.md`, what was odd and was kept in `oddities.md`.

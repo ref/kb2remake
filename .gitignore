@@ -2,3 +2,7 @@
 .DS_Store
 /.claude
 /saves
+
+# The large pictures, 88 MB: only at the developer, see docs/development.md.
+/assets/hd
+/assets/reference

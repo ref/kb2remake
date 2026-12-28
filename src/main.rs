@@ -38,6 +38,7 @@ mod view;
 
 use dev::{Options, prepared_game};
 use input::Input;
+use macroquad::miniquad::conf::Icon;
 use macroquad::prelude::*;
 use player::Player;
 use prefs::Prefs;
@@ -49,8 +50,22 @@ fn conf() -> Conf {
         window_width: 1280,
         window_height: 800,
         high_dpi: true,
+        icon: window_icon(),
         ..Default::default()
     }
+}
+
+/// Without one of its own the window would show the logo of the library.
+fn window_icon() -> Option<Icon> {
+    // On a Mac the icon of the application is better than the largest one here.
+    if cfg!(target_os = "macos") {
+        return None;
+    }
+    Some(Icon {
+        small: pixels::decode(include_bytes!("../assets/icon/16.png")).bytes.try_into().expect("16 x 16"),
+        medium: pixels::decode(include_bytes!("../assets/icon/32.png")).bytes.try_into().expect("32 x 32"),
+        big: pixels::decode(include_bytes!("../assets/icon/64.png")).bytes.try_into().expect("64 x 64"),
+    })
 }
 
 #[macroquad::main(conf)]
