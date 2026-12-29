@@ -145,8 +145,16 @@
         }
     }
 
+    // The picture for "Continue" is copied from the screen. Without alpha the screen may
+    // not be copied straight into a texture that has it, so its pixels are read first.
+    function copyScreen(target, level, format, x, y, width, height, border) {
+        const pixels = new Uint8Array(width * height * 4);
+        gl.readPixels(x, y, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+        gl.texImage2D(target, level, format, width, height, border, format, gl.UNSIGNED_BYTE, pixels);
+    }
+
     function register_plugin(imports) {
-        Object.assign(imports.env, calls, { sapp_set_fullscreen: setFullscreen });
+        Object.assign(imports.env, calls, { sapp_set_fullscreen: setFullscreen, glCopyTexImage2D: copyScreen });
         // A sound is decoded in the background. One made just before it is played would
         // stay silent, so it waits for a moment.
         const { audio_play_buffer: play, audio_source_is_loaded: ready } = imports.env;

@@ -7,6 +7,8 @@ from Kharkov. The game is written anew for modern computers, the rules are the s
 graphics are new: the map, the castles, the hero and every creature are redrawn. The old
 graphics are still there, so you can play the new game or the one you remember from the nineties.
 
+**[Play in the browser](https://ref.github.io/kb2remake/)** or [download for Windows, Mac and Linux](../../releases)
+
 ![The hero on the map, new graphics](docs/pictures/map-en.jpg)
 
 ## What the game is about
@@ -60,11 +62,7 @@ The full list is in [Changes from the game of 1993](docs/changes-from-1993.md).
   They can be switched off.
 - There are English and Russian, full screen, a choice of speed and saves with names.
 - The game runs on Windows, Mac and Linux by itself, without a DOS emulator.
-
-## Play in the browser
-
-**[Play now](https://ref.github.io/kb2remake/)**, there is nothing to download. You need a computer
-with a keyboard. The games you save stay [in that browser](#where-the-saved-games-are).
+  You can also play it right in the browser.
 
 ## Download
 
@@ -153,8 +151,7 @@ More in the [game FAQ](docs/faq.md). It gives away some secrets.
 | Browser | the storage of the browser |
 
 The browser version keeps its games only in that browser. They are lost when you clear the
-data of the site, and Safari may remove them after a week without a visit. For a long game
-take the program.
+data of the site, and Safari may remove them after a week without a visit.
 
 ## Build it yourself
 
