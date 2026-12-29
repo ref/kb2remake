@@ -48,7 +48,7 @@ pub(super) fn tiles(started: bool, saved: bool) -> Vec<Tile> {
         (true, None, Offer::New(Version::Own), t!("menu.new_own")),
         (saved, Some('l'), Offer::Load, t!("menu.load")),
         (true, Some('p'), Offer::Settings, t!("menu.settings")),
-        (true, Some('q'), Offer::Quit, t!("menu.quit")),
+        (cfg!(not(target_arch = "wasm32")), Some('q'), Offer::Quit, t!("menu.quit")),
     ];
     let shown = offers.into_iter().filter(|o| o.0).zip('1'..);
     shown.map(|((_, key, offer, label), n)| Tile { key: key.unwrap_or(n), offer, label }).collect()

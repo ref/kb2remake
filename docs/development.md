@@ -16,7 +16,8 @@
   `src/effects.rs`: spells. `src/hud.rs`: panels and windows.
 - `src/demo.rs`: looking around without playing (`--demo`). `src/arena.rs`: the test
   battles (`--arena`). `src/palette.rs`: the common colours of the crisp looks.
-- `src/sound.rs`: the sounds of the PC speaker. `src/saves.rs`: saved games.
+- `src/sound.rs`: the sounds of the PC speaker. `src/saves.rs`: saved games, kept by
+  `src/disk.rs` in files and by `src/web.rs` in the storage of a browser.
 - `assets/lang/`: all texts, one file for each language. Files on the disk win over
   the built-in ones, so a corrected word needs only a restart.
 - `assets/original/`: pictures converted from the original game. The rights belong
@@ -52,6 +53,26 @@ With the large pictures in `assets/hd/`:
 is started by a tag such as `v1.0`, on the page "Actions", or by hand:
 
     gh workflow run build.yml
+
+## The browser version
+
+The same game built as WebAssembly. Once: `rustup target add wasm32-unknown-unknown`.
+
+    tools/build_web.sh                                     # only builds, into target/web
+    python3 -m http.server 8027 --bind 127.0.0.1 --directory target/web
+
+Then open http://localhost:8027. `.github/workflows/web.yml` publishes it at
+https://ref.github.io/kb2remake/, by the same tags as the programs or by hand:
+
+    gh workflow run web.yml
+
+The page is in `web/`; `web/page.js` gives the game its
+storage, the language of the browser and the end of the full screen.
+
+Saved games belong to the site, here `https://ref.github.io`, which all project pages
+of an account share. At another address, also `http` instead of `https`, the player finds
+none. They go when the player clears the data of the site, and Safari removes them after
+a week without a visit. One takes about 200 KB, and browsers give a site some 5 MB.
 
 ## Pictures without playing
 

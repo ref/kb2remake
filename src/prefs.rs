@@ -5,9 +5,8 @@ use crate::first_language;
 use crate::lang::Language;
 use crate::rules::Setup;
 use crate::rules::setup::{Art, Look, RuleSet};
-use crate::saves;
+use crate::saves::store;
 use serde::{Deserialize, Serialize};
-use std::fs;
 
 /// How fast the hero walks and a battle is shown.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
@@ -105,8 +104,10 @@ impl Prefs {
     }
     /// Without a file, or with a spoilt one, everything is as at the first start.
     pub fn read() -> Self {
-        let text = fs::read_to_string(saves::folder().join(FILE)).unwrap_or_default();
+        let text = store::read(FILE).unwrap_or_default();
         let mut prefs = Self::parse(&text).unwrap_or_else(Self::first);
+        // A browser fills the screen only after a key or a click.
+        prefs.fullscreen &= cfg!(not(target_arch = "wasm32"));
         prefs.volume = prefs.volume.clamp(1, LOUDEST);
         prefs.setup.rules = prefs.setup.rules.sound();
         prefs.own_rules = prefs.own_rules.sound();
@@ -129,8 +130,7 @@ impl Prefs {
     /// A folder that cannot be written must not stop the game.
     pub fn write(&self) {
         let text = serde_json::to_string_pretty(self).expect("plain values can be written");
-        let _ = fs::create_dir_all(saves::folder());
-        let _ = fs::write(saves::folder().join(FILE), text);
+        let _ = store::write(FILE, &text);
     }
 }
 

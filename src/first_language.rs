@@ -59,13 +59,19 @@ fn of_number(number: u16) -> Language {
     if number & 0x3ff == 0x19 { Language::Russian } else { Language::English }
 }
 
-#[cfg(not(any(windows, target_os = "macos")))]
+/// The first of the preferred languages in the browser.
+#[cfg(target_arch = "wasm32")]
+pub fn of_system() -> Language {
+    of_code(&crate::web::language())
+}
+
+#[cfg(not(any(windows, target_os = "macos", target_arch = "wasm32")))]
 pub fn of_system() -> Language {
     of_variables(|name| std::env::var(name).ok())
 }
 
 /// The first one that is set decides, as for other programs.
-#[cfg(any(test, not(any(windows, target_os = "macos"))))]
+#[cfg(any(test, not(any(windows, target_os = "macos", target_arch = "wasm32"))))]
 fn of_variables(variable: impl Fn(&str) -> Option<String>) -> Language {
     let set = |name: &&str| variable(name).filter(|value| !value.is_empty());
     ["LC_ALL", "LC_MESSAGES", "LANG"].iter().find_map(set).map_or(Language::English, |code| of_code(&code))

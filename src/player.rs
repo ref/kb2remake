@@ -216,6 +216,12 @@ impl Player {
     /// Reads the next frame and handles the keys that work everywhere.
     pub async fn next_frame(&mut self) {
         self.input.next().await;
+        // Esc leaves the full screen of a browser without asking the game.
+        #[cfg(target_arch = "wasm32")]
+        if crate::web::left_fullscreen() && self.fullscreen {
+            self.fullscreen = false;
+            self.change_prefs(|p| p.fullscreen = false);
+        }
         if self.input.key == Some(KeyCode::Enter)
             && (is_key_down(KeyCode::LeftAlt) || is_key_down(KeyCode::RightAlt))
             || self.input.key == Some(KeyCode::F11)

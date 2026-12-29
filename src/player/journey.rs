@@ -97,6 +97,9 @@ impl Player {
             }
             let (hero, weeks, near) = (game.hero, game.weeks, enemies_near(game));
             self.interrupted = false;
+            if !self.saved && !game.is_free(action) {
+                saves::unsaved(true);
+            }
             game.act(self, action).await;
             if std::mem::take(&mut self.saved) && !game.is_free(action) {
                 // The turn has brought the wizard back; in 1993 he was gone till the next one.

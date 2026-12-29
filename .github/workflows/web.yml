@@ -1,0 +1,51 @@
+# Builds the browser version and publishes it at https://ref.github.io/kb2remake/.
+# Started by a tag such as v1.0, together with the build of the programs, or by hand on
+# the page "Actions".
+name: Browser version
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# One after another: a later version is never replaced by an earlier one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add wasm32-unknown-unknown
+
+      - name: Build
+        run: tools/build_web.sh
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: target/web
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5

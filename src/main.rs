@@ -14,6 +14,8 @@ mod chart;
 mod decor;
 mod demo;
 mod dev;
+#[cfg(not(target_arch = "wasm32"))]
+mod disk;
 mod effects;
 mod first_language;
 mod hud;
@@ -35,6 +37,8 @@ mod status;
 mod steps;
 mod terrain;
 mod view;
+#[cfg(target_arch = "wasm32")]
+mod web;
 
 use dev::{Options, prepared_game};
 use input::Input;
@@ -123,6 +127,8 @@ async fn main() {
             Some(mut game) => player.play(&mut game).await,
             // The random player may not stop the test.
             None if player.input.monkey > 0 => {}
+            // A page cannot close itself.
+            None if cfg!(target_arch = "wasm32") => {}
             None => break,
         }
     }

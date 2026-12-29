@@ -61,6 +61,11 @@ The full list is in [Changes from the game of 1993](docs/changes-from-1993.md).
 - There are English and Russian, full screen, a choice of speed and saves with names.
 - The game runs on Windows, Mac and Linux by itself, without a DOS emulator.
 
+## Play in the browser
+
+**[Play now](https://ref.github.io/kb2remake/)**, there is nothing to download. You need a computer
+with a keyboard. The games you save stay [in that browser](#where-the-saved-games-are).
+
 ## Download
 
 Take the file for your system from the [Releases](../../releases) page. The game is one
@@ -145,6 +150,11 @@ More in the [game FAQ](docs/faq.md). It gives away some secrets.
 | Mac | `~/Library/Application Support/kb2remake` |
 | Windows | `%APPDATA%\kb2remake` |
 | Linux | `~/.local/share/kb2remake` |
+| Browser | the storage of the browser |
+
+The browser version keeps its games only in that browser. They are lost when you clear the
+data of the site, and Safari may remove them after a week without a visit. For a long game
+take the program.
 
 ## Build it yourself
 

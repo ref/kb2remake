@@ -646,6 +646,7 @@ saved = Choose a saved game
 replace = Your current game will be lost
 replace_text = It is not saved under a name, so you cannot return to it. Play another game anyway?
 cannot_open = The game cannot be opened: {error}
+not_kept = You can play, but the game cannot be saved now: {error}
 loading = Please wait...
 
 [own_rules]
@@ -817,6 +818,7 @@ close_map = Space: open or close the bought map   Any other key: leave
 not_at_sea = You cannot save the game at sea. Go ashore.
 done = The game is saved.
 failed = The game is not saved: {error}
+no_storage = the storage of the browser is full or closed
 leave = Do you want to leave the game?
 leave_at_sea = You cannot save the game at sea. Better go ashore first.
 own_name = Save the game under its own name?

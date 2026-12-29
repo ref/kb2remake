@@ -14,6 +14,7 @@ impl Player {
         let backdrop = Game::new(3, fresh_seed());
         self.view.reset();
         self.in_menu = true;
+        saves::unsaved(false);
         loop {
             let current = saves::exists(saves::CURRENT).then(|| saves::read(saves::CURRENT, fresh_seed()));
             let shown = match &current {
@@ -34,8 +35,10 @@ impl Player {
                         continue;
                     }
                     // From now on "Continue" means this game.
-                    saves::read(&names[n], fresh_seed())
-                        .and_then(|game| saves::write(saves::CURRENT, &game).map(|()| game))
+                    match saves::read(&names[n], fresh_seed()) {
+                        Ok(game) => self.keep(&backdrop, game).await,
+                        error => error,
+                    }
                 }
                 Offer::Settings => {
                     self.settings(&backdrop).await;
@@ -49,7 +52,7 @@ impl Player {
                     let Some((setup, level)) = self.choose_game(&backdrop, version).await else { continue };
                     let mut game = Game::with_setup(level, fresh_seed(), setup);
                     game.look = Some(self.prefs.look());
-                    saves::write(saves::CURRENT, &game).map(|()| game)
+                    self.keep(&backdrop, game).await
                 }
             };
             let mut game = match loaded {
@@ -61,17 +64,32 @@ impl Player {
             };
             let Some(asked) = self.offer_rules(&backdrop, &mut game).await else { continue };
             // The answer has to last, or the same question comes again.
-            if asked
-                && let Err(error) = saves::write(saves::CURRENT, &game)
-            {
-                self.notice(&backdrop, &t!("menu.cannot_open", error = error)).await;
-                continue;
+            if asked {
+                game = match self.keep(&backdrop, game).await {
+                    Ok(game) => game,
+                    Err(error) => {
+                        self.notice(&backdrop, &t!("menu.cannot_open", error = error)).await;
+                        continue;
+                    }
+                };
             }
             // A game from before this keeps the look that is on.
             if let Some(look) = game.look {
                 self.change_prefs(|p| p.set_look(look));
             }
             return Some(game);
+        }
+    }
+
+    /// Writes a game that begins, so that "Continue" means it. A browser may forbid that;
+    /// there the game begins all the same.
+    async fn keep(&mut self, backdrop: &Game, game: Game) -> Result<Game, String> {
+        match saves::write(saves::CURRENT, &game) {
+            Err(error) if cfg!(target_arch = "wasm32") => {
+                self.notice(backdrop, &t!("menu.not_kept", error = error)).await;
+                Ok(game)
+            }
+            written => written.map(|()| game),
         }
     }
 
@@ -127,6 +145,7 @@ impl Player {
         game.look = Some(self.prefs.look());
         let text = match saves::write(name, game) {
             Ok(()) => {
+                saves::unsaved(false);
                 game.hide_roamers();
                 self.saved = true;
                 t!("saving.done").to_string()

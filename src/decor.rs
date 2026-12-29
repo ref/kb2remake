@@ -1,7 +1,7 @@
 //! Small plants, stones and stumps on the grass. They only decorate: the rules
 //! know nothing about them.
 
-use crate::pixels::{crisp, rgb};
+use crate::pixels::{Pixel, crisp, rgb};
 use crate::rules::*;
 use macroquad::prelude::*;
 
@@ -72,7 +72,36 @@ const GROWS: [[u32; 14]; ISLANDS] = [
     [3, 0, 0, 0, 3, 5, 0, 0, 1, 0, 1, 0, 0, 9],
 ];
 
-pub struct Decor(Vec<Texture2D>);
+/// All pieces in one picture. A meadow has hundreds of them, and only things of the same
+/// picture go to the graphics card together; one by one they are slow in a browser.
+pub struct Decor {
+    sheet: Texture2D,
+    places: Vec<Rect>,
+    /// A white pixel, for the shadows.
+    white: Rect,
+}
+
+/// The pieces side by side with a gap between them and a white pixel at the end: the
+/// pixels, how wide they are and where everything is.
+fn sheet() -> (Vec<Pixel>, usize, Vec<Rect>, Rect) {
+    let mut places = vec![];
+    let mut left = 0;
+    for rows in ART {
+        places.push(Rect::new(left as f32, 0.0, rows[0].len() as f32, rows.len() as f32));
+        left += rows[0].len() + 1;
+    }
+    let (w, h) = (left + 1, ART.iter().map(|rows| rows.len()).max().unwrap_or(1));
+    let mut pixels = vec![[0; 4]; w * h];
+    for (rows, place) in ART.iter().zip(&places) {
+        for (y, row) in rows.iter().enumerate() {
+            for (x, mark) in row.chars().enumerate() {
+                pixels[y * w + place.x as usize + x] = tint(mark).unwrap_or([0; 4]);
+            }
+        }
+    }
+    pixels[left] = [255; 4];
+    (pixels, w, places, Rect::new(left as f32, 0.0, 1.0, 1.0))
+}
 
 /// A steady random number for a place on the map.
 fn roll(x: i32, y: i32, salt: u32) -> u32 {
@@ -84,11 +113,13 @@ fn roll(x: i32, y: i32, salt: u32) -> u32 {
 
 impl Decor {
     pub fn load() -> Self {
-        let textures = ART.iter().map(|rows| {
-            let pixels = rows.iter().flat_map(|r| r.chars()).map(|m| tint(m).unwrap_or([0; 4]));
-            crisp(&pixels.collect::<Vec<_>>(), rows[0].len())
-        });
-        Decor(textures.collect())
+        let (pixels, w, places, white) = sheet();
+        Decor { sheet: crisp(&pixels, w), places, white }
+    }
+
+    fn part(&self, source: Rect, to: Rect, color: Color) {
+        let params = DrawTextureParams { source: Some(source), dest_size: Some(to.size()), ..Default::default() };
+        draw_texture_ex(&self.sheet, to.x, to.y, color, params);
     }
 
     /// Decorates a free grass tile whose top left corner is `at`.
@@ -133,10 +164,30 @@ impl Decor {
         }
         spots.sort_by(|a, b| a.0.y.total_cmp(&b.0.y));
         for (spot, kind) in spots {
-            let t = &self.0[kind];
-            let p = (at + spot - vec2(t.width() / 2.0, t.height())).round();
-            draw_rectangle(p.x + 1.0, p.y + t.height() - 1.0, t.width(), 2.0, Color::new(0.05, 0.16, 0.12, 0.30));
-            draw_texture(t, p.x, p.y, WHITE);
+            let size = self.places[kind].size();
+            let p = (at + spot - vec2(size.x / 2.0, size.y)).round();
+            let shadow = Rect::new(p.x + 1.0, p.y + size.y - 1.0, size.x, 2.0);
+            self.part(self.white, shadow, Color::new(0.05, 0.16, 0.12, 0.30));
+            self.part(self.places[kind], Rect::new(p.x, p.y, size.x, size.y), WHITE);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_sheet_holds_every_piece_as_drawn() {
+        let (pixels, w, places, white) = sheet();
+        for (rows, place) in ART.iter().zip(&places) {
+            for (y, row) in rows.iter().enumerate() {
+                assert_eq!(row.len(), place.w as usize);
+                for (x, mark) in row.chars().enumerate() {
+                    assert_eq!(pixels[y * w + place.x as usize + x], tint(mark).unwrap_or([0; 4]));
+                }
+            }
+        }
+        assert_eq!(pixels[white.x as usize], [255; 4]);
     }
 }

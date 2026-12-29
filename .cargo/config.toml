@@ -1,0 +1,4 @@
+# The page gives the browser version its functions (sound, graphics, saved games), so
+# the linker has to leave them open.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=--allow-undefined"]
